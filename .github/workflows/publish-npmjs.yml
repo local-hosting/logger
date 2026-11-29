@@ -26,9 +26,11 @@ jobs:
           corepack prepare yarn@4.9.2 --activate
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
           cache: yarn
           registry-url: https://registry.npmjs.org
+      - name: Upgrade npm for Trusted Publishing (OIDC needs npm 11.5.1+)
+        run: npm install -g npm@latest
       - run: yarn install --immutable
       - run: yarn lint && yarn typecheck && yarn build
       - name: Publish to npmjs.com
