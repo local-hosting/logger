@@ -2,6 +2,8 @@
 
 **Default: GitHub Actions + [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) (OIDC).** No long-lived `NPM_TOKEN` and no laptop OTP for routine releases.
 
+Maintainer docs: [GitHub Pages live demo](./github-pages.md).
+
 ## One-time: Trusted Publisher on npmjs.com
 
 `@local-hosting/logger` already exists on npmjs (placeholder `0.0.0-stage`). Link CI before the first real release:
