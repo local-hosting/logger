@@ -19,7 +19,7 @@ jobs:
           node-version: "22"
           cache: yarn
       - run: yarn install --immutable
-      - run: yarn run check
+      - run: yarn lint && yarn typecheck && yarn test && yarn build
 
   publish:
     needs: check

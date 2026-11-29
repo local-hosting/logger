@@ -16,6 +16,8 @@ jobs:
       packages: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/v${{ inputs.version }}
 
       - name: Confirm package.json version
         run: |
@@ -53,8 +55,7 @@ jobs:
             echo "No published version ${ver}; continuing"
           fi
 
-      - run: yarn run check
-      - run: yarn build
+      - run: yarn lint && yarn typecheck && yarn test && yarn build
 
       - name: Publish to GitHub Packages
         run: npm publish --access public --registry https://npm.pkg.github.com
