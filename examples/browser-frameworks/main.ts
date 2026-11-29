@@ -1,4 +1,4 @@
-import { createLogger, type CreateLoggerOptions, type PBLogger } from "@westlane/pino-blanc/browser";
+import { createLogger, type CreateLoggerOptions, type PBLogger } from "@local-hosting/logger/browser";
 import { emitDemoLog, type DemoLogContext } from "./demo-log";
 import { demoLoggerOptionsForAllTabs } from "./demo-logger-options";
 import {

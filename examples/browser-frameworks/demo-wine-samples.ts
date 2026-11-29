@@ -1,5 +1,5 @@
 import Chance from "chance";
-import type { LogLevelName } from "@westlane/pino-blanc/browser";
+import type { LogLevelName } from "@local-hosting/logger/browser";
 import type { DemoTabId } from "./tabs";
 
 export type WineLineSample = {
