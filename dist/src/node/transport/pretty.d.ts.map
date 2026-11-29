@@ -1,0 +1,1 @@
+{"version":3,"file":"pretty.d.ts","sourceRoot":"","sources":["../../../../src/node/transport/pretty.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,QAAQ,EAAE,MAAM,aAAa,CAAC;AAMvC,OAAO,KAAK,EAAE,aAAa,EAAE,MAAM,qBAAqB,CAAC;AAGzD,MAAM,MAAM,sBAAsB,GAAG,aAAa,GAAG;IACnD,WAAW,CAAC,EAAE,MAAM,CAAC,cAAc,GAAG,SAAS,CAAC;CACjD,CAAC;AAqCF,MAAM,CAAC,OAAO,UAAU,KAAK,CAAC,IAAI,GAAE,sBAAwC,YAc3E"}

@@ -1,0 +1,1 @@
+{"version":3,"file":"ansi.d.ts","sourceRoot":"","sources":["../../../src/render/ansi.ts"],"names":[],"mappings":"AAGA,OAAO,KAAK,EAAE,mBAAmB,EAAE,OAAO,EAAE,QAAQ,EAAE,YAAY,EAAE,MAAM,aAAa,CAAC;AAKxF,wBAAgB,UAAU,CACxB,KAAK,EAAE,OAAO,EAAE,EAChB,KAAK,EAAE,QAAQ,EACf,IAAI,EAAE,YAAY,EAClB,KAAK,EAAE,MAAM,EACb,QAAQ,UAAO,EACf,OAAO,GAAE,mBAAwB,GAChC,MAAM,CA+BR"}

@@ -1,0 +1,1 @@
+{"version":3,"file":"define-format-record.d.ts","sourceRoot":"","sources":["../../../src/format/define-format-record.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,YAAY,EAAE,mBAAmB,EAAE,aAAa,EAAE,MAAM,aAAa,CAAC;AAEpF,MAAM,MAAM,kBAAkB,GAAG,CAC/B,MAAM,EAAE,aAAa,EACrB,GAAG,EAAE,mBAAmB,KACrB,MAAM,CAAC;AAEZ;;GAEG;AACH,wBAAgB,kBAAkB,CAAC,UAAU,EAAE,kBAAkB,GAAG,YAAY,CAQ/E"}

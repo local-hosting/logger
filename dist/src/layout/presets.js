@@ -1,0 +1,143 @@
+import { COMPLEX_LAYOUT, DEFAULT_LAYOUT } from "./layout-ids.js";
+import { getLayoutData } from "./layout-store.js";
+export { COMPLEX_LAYOUT, DEFAULT_LAYOUT } from "./layout-ids.js";
+/** Legacy ids map to current preset names. */
+const TEXT_LAYOUT_ALIASES = {
+    "module-right": DEFAULT_LAYOUT,
+    "emoji-module": COMPLEX_LAYOUT,
+    "module-first": COMPLEX_LAYOUT,
+    classic: COMPLEX_LAYOUT,
+    /** Legacy alias — identity chips are event-only; text.complex is module-trailing. */
+    identity: COMPLEX_LAYOUT,
+};
+const EVENT_LAYOUT_ALIASES = {
+    "identity-meta": DEFAULT_LAYOUT,
+    "identity-event": DEFAULT_LAYOUT,
+    "identity-stack": COMPLEX_LAYOUT,
+};
+function preset(id, template, description) {
+    return { id, description, template };
+}
+function textPresets() {
+    const layoutData = getLayoutData();
+    const descriptions = {
+        [DEFAULT_LAYOUT]: "Level, emoji, message, [module]; optional JSON meta on row 2",
+        [COMPLEX_LAYOUT]: "Level, emoji, message, [module]; optional meta on row 2",
+    };
+    return Object.fromEntries(Object.entries(layoutData.text).map(([id, template]) => [
+        id,
+        preset(id, template, descriptions[id] ?? id),
+    ]));
+}
+function eventPresets() {
+    const layoutData = getLayoutData();
+    const descriptions = {
+        [DEFAULT_LAYOUT]: "Emoji + event name; optional JSON meta inline on row 1",
+        [COMPLEX_LAYOUT]: "Identity chip on both rows; emoji + event; JSON meta on row 2",
+    };
+    return Object.fromEntries(Object.entries(layoutData.event).map(([id, template]) => [
+        id,
+        preset(id, template, descriptions[id] ?? id),
+    ]));
+}
+/** Live text presets from `config/layout.yml` (mtime-cached). */
+export function getLogLayoutPresets() {
+    return textPresets();
+}
+/** Live event presets from `config/layout.yml` (mtime-cached). */
+export function getLogEventLayoutPresets() {
+    return eventPresets();
+}
+function livePresetMap(load) {
+    return new Proxy({}, {
+        get(_t, prop) {
+            if (typeof prop !== "string") {
+                return undefined;
+            }
+            return load()[prop];
+        },
+        ownKeys() {
+            return Reflect.ownKeys(load());
+        },
+        getOwnPropertyDescriptor(_t, prop) {
+            if (typeof prop !== "string") {
+                return undefined;
+            }
+            const value = load()[prop];
+            if (value === undefined) {
+                return undefined;
+            }
+            return { configurable: true, enumerable: true, value };
+        },
+        has(_t, prop) {
+            return typeof prop === "string" && prop in load();
+        },
+    });
+}
+/** Live view of text presets (mtime-cached yml). */
+export const LOG_LAYOUT_PRESETS = livePresetMap(textPresets);
+/** Live view of event presets (mtime-cached yml). */
+export const LOG_EVENT_LAYOUT_PRESETS = livePresetMap(eventPresets);
+function requireTextPreset(id) {
+    const preset = textPresets()[id];
+    if (!preset) {
+        throw new Error(`Missing text layout preset "${id}"`);
+    }
+    return preset;
+}
+export function getDefaultLayout() {
+    return requireTextPreset(DEFAULT_LAYOUT);
+}
+export function getComplexLayout() {
+    return requireTextPreset(COMPLEX_LAYOUT);
+}
+/** First row of `text.default` (live from yml). */
+export function getDefaultLogLayout() {
+    return resolveLayoutTemplate(DEFAULT_LAYOUT).split("\n")[0] ?? "";
+}
+/** First row of `text.complex` (live from yml). */
+export function getClassicLogLayout() {
+    return resolveLayoutTemplate(COMPLEX_LAYOUT).split("\n")[0] ?? "";
+}
+function resolveTextLayoutId(layout) {
+    if (!layout) {
+        return DEFAULT_LAYOUT;
+    }
+    if (layout.includes("%")) {
+        return undefined;
+    }
+    const id = TEXT_LAYOUT_ALIASES[layout] ?? layout;
+    const presets = textPresets();
+    if (!presets[id]) {
+        const known = Object.keys(presets).join(", ");
+        throw new Error(`Unknown log layout preset "${layout}". Known: ${known}`);
+    }
+    return id;
+}
+export function resolveLayoutTemplate(layout) {
+    if (layout?.includes("%")) {
+        return layout;
+    }
+    const id = resolveTextLayoutId(layout);
+    return requireTextPreset(id ?? DEFAULT_LAYOUT).template;
+}
+export function resolveEventLayoutTemplate(eventLayout) {
+    if (eventLayout?.includes("%") || eventLayout?.includes("\n")) {
+        return eventLayout;
+    }
+    const id = eventLayout
+        ? (EVENT_LAYOUT_ALIASES[eventLayout] ?? eventLayout)
+        : DEFAULT_LAYOUT;
+    const presets = eventPresets();
+    const entry = presets[id];
+    if (!entry) {
+        // No event presets (or unknown id with no alias): falls back to text layout.
+        if (!eventLayout) {
+            return undefined;
+        }
+        const known = Object.keys(presets).join(", ");
+        throw new Error(`Unknown log event layout preset "${eventLayout}". Known: ${known}`);
+    }
+    return entry.template;
+}
+//# sourceMappingURL=presets.js.map

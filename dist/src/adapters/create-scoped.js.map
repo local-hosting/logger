@@ -1,0 +1,1 @@
+{"version":3,"file":"create-scoped.js","sourceRoot":"","sources":["../../../src/adapters/create-scoped.ts"],"names":[],"mappings":"AAEA;;GAEG;AACH,MAAM,UAAU,kBAAkB,CAChC,IAAc,EACd,MAAe;IAEf,IAAI,MAAM,KAAK,SAAS,IAAI,MAAM,KAAK,EAAE,EAAE,CAAC;QAC1C,OAAO,IAAI,CAAC;IACd,CAAC;IACD,OAAO,IAAI,CAAC,KAAK,CAAC,EAAE,MAAM,EAAE,CAAC,CAAC;AAChC,CAAC"}

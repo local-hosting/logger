@@ -7,7 +7,6 @@ node_modules/
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
-dist/
 examples/**/dist/
 docs/demo/
 docs/badges/vitest-report.json
