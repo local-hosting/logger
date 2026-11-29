@@ -3,6 +3,9 @@ name: release-gate
 on:
   pull_request:
     branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
 
 env:
   TOOLCHAIN_NODE: "26"
