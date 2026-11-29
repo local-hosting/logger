@@ -18,7 +18,7 @@ Maintainer docs: [GitHub Pages live demo](./github-pages.md).
 3. Enable **Allow `npm publish`** (direct publish, not staged-only).
 4. `package.json` **`repository.url`** must be `https://github.com/local-hosting/logger`.
 
-Workflow grants `id-token: write`; `setup-node` uses `registry-url: https://registry.npmjs.org`; `scripts/publish-npmjs.sh` passes `--provenance` on GitHub-hosted runners.
+Workflow grants `id-token: write`; `setup-node` uses **Node 26** (`TOOLCHAIN_NODE`) and `registry-url: https://registry.npmjs.org`; `scripts/publish-npmjs.sh` passes `--provenance` on GitHub-hosted runners. Local and CI: **Node ≥ 26** (`engines`).
 
 ## CI release
 

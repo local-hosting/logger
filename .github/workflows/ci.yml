@@ -6,6 +6,10 @@ on:
   push:
     branches: [dev, main]
 
+env:
+  TOOLCHAIN_NODE: "26"
+  TOOLCHAIN_YARN: "4.9.2"
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -14,10 +18,10 @@ jobs:
       - name: Enable Corepack (Yarn 4)
         run: |
           corepack enable
-          corepack prepare yarn@4.9.2 --activate
+          corepack prepare yarn@${{ env.TOOLCHAIN_YARN }} --activate
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: ${{ env.TOOLCHAIN_NODE }}
           cache: yarn
       - run: yarn install --immutable
       # `yarn run check` — avoid Yarn classic's built-in `yarn check`.

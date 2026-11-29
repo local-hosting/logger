@@ -8,6 +8,10 @@ on:
         required: true
         default: "0.1.0"
 
+env:
+  TOOLCHAIN_NODE: "26"
+  TOOLCHAIN_YARN: "4.9.2"
+
 jobs:
   republish:
     runs-on: ubuntu-latest
@@ -30,11 +34,11 @@ jobs:
       - name: Enable Corepack (Yarn 4)
         run: |
           corepack enable
-          corepack prepare yarn@4.9.2 --activate
+          corepack prepare yarn@${{ env.TOOLCHAIN_YARN }} --activate
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: ${{ env.TOOLCHAIN_NODE }}
           cache: yarn
           registry-url: https://npm.pkg.github.com
           scope: "@westlane"
@@ -50,7 +54,7 @@ jobs:
           id="$(gh api user/packages/npm/pino-blanc/versions --jq ".[] | select(.name==\"$ver\") | .id" | head -1)"
           if [ -n "$id" ]; then
             gh api -X DELETE "user/packages/npm/pino-blanc/versions/${id}"
-            echo "Deleted @westlane/pino-blanc@${ver} (id ${id})"
+            echo "Deleted legacy GH package pino-blanc@${ver} (id ${id})"
           else
             echo "No published version ${ver}; continuing"
           fi

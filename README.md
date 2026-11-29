@@ -1,6 +1,6 @@
 # `@local-hosting/logger`
 
-Themed structured logging (Pino-based). Maintained in **local-hosting/logger** — fork of [westlane/pino-blanc](https://github.com/westlane/pino-blanc) for **public npm** under `@local-hosting`.
+Themed structured logging (Pino-based). Published on npm as **`@local-hosting/logger`** from **local-hosting/logger**.
 
 ![version](https://raw.githubusercontent.com/local-hosting/logger/main/docs/badges/version.svg) ![tests](https://raw.githubusercontent.com/local-hosting/logger/main/docs/badges/tests.svg)
 
@@ -24,7 +24,7 @@ yarn add @local-hosting/logger
 npm install @local-hosting/logger
 ```
 
-[![pino-blanc features](https://raw.githubusercontent.com/local-hosting/logger/main/docs/features.gif)](https://local-hosting.github.io/logger/)
+[![logger features](https://raw.githubusercontent.com/local-hosting/logger/main/docs/features.gif)](https://local-hosting.github.io/logger/)
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Open_in_browser-0a7ea4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://local-hosting.github.io/logger/)
 
