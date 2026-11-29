@@ -5,7 +5,7 @@ import {
   readableForeground,
   resolveTheme,
   themeSurfaceHex,
-} from "@westlane/pino-blanc/browser";
+} from "@local-hosting/logger/browser";
 import { DEMO_TAB_THEMES, demoThemeForTab } from "./demo-logger-options";
 import { onDemoColorSchemeChange, pagePrefersDark } from "./demo-scheme";
 import type { DemoTabId } from "./tabs";

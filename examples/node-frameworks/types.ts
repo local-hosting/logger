@@ -1,4 +1,4 @@
-import type { PBLogger } from "@westlane/pino-blanc";
+import type { PBLogger } from "@local-hosting/logger";
 
 export type NodeDemoHandle = {
   log: PBLogger;

@@ -1,4 +1,4 @@
-import type { CreateLoggerOptions, LogThemeId } from "@westlane/pino-blanc";
+import type { CreateLoggerOptions, LogThemeId } from "@local-hosting/logger";
 import type { DemoFrameworkId } from "./framework-id.js";
 
 const FRAMEWORK_THEMES: Record<DemoFrameworkId, LogThemeId> = {

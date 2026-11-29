@@ -1,4 +1,4 @@
-import type { CreateLoggerOptions, LogThemeId } from "@westlane/pino-blanc/browser";
+import type { CreateLoggerOptions, LogThemeId } from "@local-hosting/logger/browser";
 import { resolveDemoColorScheme, type DemoColorScheme } from "./demo-scheme";
 import type { DemoTabId } from "./tabs";
 

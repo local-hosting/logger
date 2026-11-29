@@ -1129,6 +1129,61 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@local-hosting/logger@workspace:.":
+  version: 0.0.0-use.local
+  resolution: "@local-hosting/logger@workspace:."
+  dependencies:
+    "@eslint/js": "npm:^9.28.0"
+    "@hapi/hapi": "npm:^21.4.10"
+    "@napi-rs/canvas": "npm:^1.0.10"
+    "@sveltejs/vite-plugin-svelte": "npm:^5.0.3"
+    "@testing-library/dom": "npm:^10.4.0"
+    "@testing-library/react": "npm:^16.3.0"
+    "@testing-library/user-event": "npm:^14.6.1"
+    "@types/chance": "npm:^1"
+    "@types/express": "npm:^5.0.6"
+    "@types/js-yaml": "npm:^4.0.9"
+    "@types/koa": "npm:^3.0.3"
+    "@types/node": "npm:^22.15.0"
+    "@types/react": "npm:^19.1.0"
+    "@vitejs/plugin-react": "npm:^4.4.1"
+    "@vitejs/plugin-vue": "npm:^5.2.3"
+    chance: "npm:^1.1.13"
+    eslint: "npm:^9.28.0"
+    express: "npm:^5.2.1"
+    gifenc: "npm:^1.0.3"
+    globals: "npm:^16.2.0"
+    hapi-pino: "npm:^13.0.0"
+    husky: "npm:^9.1.7"
+    js-yaml: "npm:^5.4.3"
+    jsdom: "npm:^26.1.0"
+    koa: "npm:^3.2.1"
+    koa-pino-logger: "npm:^5.0.0"
+    pino: "npm:^9.14.0"
+    pino-http: "npm:^10.5.0"
+    react: "npm:^19.1.0"
+    react-dom: "npm:^19.1.0"
+    svelte: "npm:^5.33.0"
+    tsx: "npm:^4.23.15"
+    typescript: "npm:^5.8.3"
+    typescript-eslint: "npm:^8.33.0"
+    vite: "npm:^6.3.5"
+    vitest: "npm:^3.2.0"
+    vue: "npm:^3.5.13"
+  peerDependencies:
+    react: ">=18"
+    svelte: ">=4"
+    vue: ">=3.3"
+  peerDependenciesMeta:
+    react:
+      optional: true
+    svelte:
+      optional: true
+    vue:
+      optional: true
+  languageName: unknown
+  linkType: soft
+
 "@napi-rs/canvas-android-arm64@npm:1.0.10":
   version: 1.0.10
   resolution: "@napi-rs/canvas-android-arm64@npm:1.0.10"
@@ -2143,61 +2198,6 @@ __metadata:
   checksum: 10c0/2925261c79d49957523060a8e6c92e29a588301d22ee3f978d09d1aba881256a703285ae0108f7b50d76dd10b054ca31a0c1f1ed8696afbef7bf58e862782b4b
   languageName: node
   linkType: hard
-
-"@westlane/pino-blanc@workspace:.":
-  version: 0.0.0-use.local
-  resolution: "@westlane/pino-blanc@workspace:."
-  dependencies:
-    "@eslint/js": "npm:^9.28.0"
-    "@hapi/hapi": "npm:^21.4.10"
-    "@napi-rs/canvas": "npm:^1.0.10"
-    "@sveltejs/vite-plugin-svelte": "npm:^5.0.3"
-    "@testing-library/dom": "npm:^10.4.0"
-    "@testing-library/react": "npm:^16.3.0"
-    "@testing-library/user-event": "npm:^14.6.1"
-    "@types/chance": "npm:^1"
-    "@types/express": "npm:^5.0.6"
-    "@types/js-yaml": "npm:^4.0.9"
-    "@types/koa": "npm:^3.0.3"
-    "@types/node": "npm:^22.15.0"
-    "@types/react": "npm:^19.1.0"
-    "@vitejs/plugin-react": "npm:^4.4.1"
-    "@vitejs/plugin-vue": "npm:^5.2.3"
-    chance: "npm:^1.1.13"
-    eslint: "npm:^9.28.0"
-    express: "npm:^5.2.1"
-    gifenc: "npm:^1.0.3"
-    globals: "npm:^16.2.0"
-    hapi-pino: "npm:^13.0.0"
-    husky: "npm:^9.1.7"
-    js-yaml: "npm:^5.4.3"
-    jsdom: "npm:^26.1.0"
-    koa: "npm:^3.2.1"
-    koa-pino-logger: "npm:^5.0.0"
-    pino: "npm:^9.14.0"
-    pino-http: "npm:^10.5.0"
-    react: "npm:^19.1.0"
-    react-dom: "npm:^19.1.0"
-    svelte: "npm:^5.33.0"
-    tsx: "npm:^4.23.15"
-    typescript: "npm:^5.8.3"
-    typescript-eslint: "npm:^8.33.0"
-    vite: "npm:^6.3.5"
-    vitest: "npm:^3.2.0"
-    vue: "npm:^3.5.13"
-  peerDependencies:
-    react: ">=18"
-    svelte: ">=4"
-    vue: ">=3.3"
-  peerDependenciesMeta:
-    react:
-      optional: true
-    svelte:
-      optional: true
-    vue:
-      optional: true
-  languageName: unknown
-  linkType: soft
 
 "abbrev@npm:^5.0.0":
   version: 5.0.0

@@ -1,5 +1,5 @@
 import Hapi from "@hapi/hapi";
-import { createLogger } from "@westlane/pino-blanc";
+import { createLogger } from "@local-hosting/logger";
 import hapiPino from "hapi-pino";
 import { demoLoggerOptionsForFramework } from "../demo-logger-options.js";
 import type { StartNodeDemo } from "../types.js";

@@ -1,4 +1,4 @@
-import type { PBLogger } from "@westlane/pino-blanc";
+import type { PBLogger } from "@local-hosting/logger";
 import type { DemoFrameworkId } from "./framework-id.js";
 
 const BURST_GAPS_MS = [0, 120, 180, 240];
