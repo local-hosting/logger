@@ -1,6 +1,0 @@
-# Default install is public npm — no token required:
-#   npm install @westlane/pino-blanc
-#
-# Optional: GitHub Packages mirror (requires read:packages token)
-# @westlane:registry=https://npm.pkg.github.com
-# //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}

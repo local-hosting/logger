@@ -37,7 +37,9 @@ jobs:
         with:
           node-version: 22
           cache: yarn
-      - run: yarn install --immutable
+      - uses: westlane/foothold/.github/actions/install@0174854
+        with:
+          immutable: 'true'
       - run: yarn demo:browser:build
       - uses: actions/upload-pages-artifact@v3
         with:

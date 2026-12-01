@@ -11,6 +11,8 @@ on:
 jobs:
   republish:
     runs-on: ubuntu-latest
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     permissions:
       contents: read
       packages: write
@@ -39,11 +41,13 @@ jobs:
           registry-url: https://npm.pkg.github.com
           scope: "@westlane"
 
-      - run: yarn install --immutable
+      - uses: westlane/foothold/.github/actions/install@0174854
+        with:
+          immutable: 'true'
 
       - name: Delete existing GitHub Packages version
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           ver="${{ inputs.version }}"
@@ -59,5 +63,3 @@ jobs:
 
       - name: Publish to GitHub Packages
         run: npm publish --access public --registry https://npm.pkg.github.com
-        env:
-          NODE_AUTH_TOKEN: ${{ github.token }}

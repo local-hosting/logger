@@ -1,6 +1,6 @@
 {
-  "name": "@westlane/pino-blanc",
-  "version": "0.1.7",
+  "name": "@local-hosting/logger",
+  "version": "0.1.10",
   "description": "A themed logger to bring order and beauty to your logging experience. Built around Pino for low overhead compatibility with top frameworks and toolkits (Express, Hapi, Koa, VueJS, React, Svelte, Node). Works for browser console and HTML rendering, too.",
   "type": "module",
   "packageManager": "yarn@4.9.2",
@@ -8,10 +8,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/westlane/pino-blanc.git"
+    "url": "https://github.com/local-hosting/logger.git"
   },
   "publishConfig": {
-    "access": "public",
+    "access": "restricted",
     "registry": "https://npm.pkg.github.com"
   },
   "keywords": [
@@ -116,7 +116,8 @@
     "verify:ansi": "yarn build && node scripts/verify-ansi.mjs",
     "check": "yarn lint && yarn typecheck && yarn test && node scripts/verify-readme-badges.mjs && yarn build",
     "prepublishOnly": "yarn check",
-    "prepare": "node scripts/prepare.mjs"
+    "prepare": "node scripts/prepare.mjs",
+    "postinstall": "foothold consumer-install"
   },
   "dependencies": {
     "js-yaml": "^5.4.3",
@@ -157,7 +158,8 @@
     "typescript-eslint": "^8.33.0",
     "vite": "^6.3.5",
     "vitest": "^3.2.0",
-    "vue": "^3.5.13"
+    "vue": "^3.5.13",
+    "foothold": ">=0.0.4"
   },
   "engines": {
     "node": ">=20"

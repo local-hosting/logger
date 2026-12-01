@@ -19,6 +19,6 @@ jobs:
         with:
           node-version: "22"
           cache: yarn
-      - run: yarn install --immutable
+      - uses: westlane/foothold/.github/actions/install@0174854
       # `yarn run check` — avoid Yarn classic's built-in `yarn check`.
       - run: yarn run check
