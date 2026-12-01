@@ -4,7 +4,8 @@ on:
   pull_request:
     branches: [main, dev]
   push:
-    branches: [dev, main]
+    branches: [dev, main, chore/foothold-ci]
+  workflow_dispatch:
 
 jobs:
   check:
@@ -19,7 +20,7 @@ jobs:
         with:
           node-version: "22"
           cache: yarn
-      - uses: westlane/foothold/.github/actions/install@42e0c0066905776ec0b7c174f4987ffa0d7be872
+      - uses: westlane/foothold/.github/actions/install@cdfa251e699fac91f11d1454f66bec4ddbd556b8
         with:
           token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN || github.token }}
       # `yarn run check` — avoid Yarn classic's built-in `yarn check`.
