@@ -159,7 +159,7 @@
     "vite": "^6.3.5",
     "vitest": "^3.2.0",
     "vue": "^3.5.13",
-    "foothold": ">=0.0.4"
+    "foothold": "0.0.5"
   },
   "engines": {
     "node": ">=20"
