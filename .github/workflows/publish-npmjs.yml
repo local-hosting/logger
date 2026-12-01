@@ -1,0 +1,40 @@
+name: Publish npmjs.com
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: logger-publish-npmjs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: publish @local-hosting/logger to npmjs
+    runs-on: ubuntu-latest
+    env:
+      TOOLCHAIN_NODE: "26"
+      TOOLCHAIN_YARN: "4.9.2"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable Corepack
+        run: |
+          corepack enable
+          corepack prepare yarn@${{ env.TOOLCHAIN_YARN }} --activate
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.TOOLCHAIN_NODE }}
+          cache: yarn
+          registry-url: https://registry.npmjs.org
+      - name: Upgrade npm for Trusted Publishing (OIDC needs npm 11.5.1+)
+        run: npm install -g npm@latest
+      - run: yarn install --immutable
+      - run: yarn lint && yarn typecheck && yarn build
+      - name: Publish to npmjs.com
+        run: bash scripts/publish-npmjs.sh

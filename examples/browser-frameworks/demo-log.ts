@@ -1,4 +1,4 @@
-import { createLogger, type CreateLoggerOptions, type PBLogger } from "@westlane/pino-blanc/browser";
+import { createLogger, type CreateLoggerOptions, type PBLogger } from "@local-hosting/logger/browser";
 import type { LogPreview } from "./demo-preview";
 import { logAndPreview, logEventAndPreview } from "./demo-preview";
 import {

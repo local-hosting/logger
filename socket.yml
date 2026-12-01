@@ -1,0 +1,13 @@
+# Socket GitHub App config — https://docs.socket.dev/docs/socket-yml
+version: 2
+
+triggerPaths:
+  - "package.json"
+  - "yarn.lock"
+  - ".yarnrc.yml"
+  - "socket.yml"
+  - "docs/**"
+
+githubApp:
+  enabled: true
+  dependencyOverviewEnabled: true

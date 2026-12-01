@@ -1,4 +1,4 @@
-import { createLogger } from "@westlane/pino-blanc";
+import { createLogger } from "@local-hosting/logger";
 import Koa from "koa";
 import koaPino from "koa-pino-logger";
 import { demoLoggerOptionsForFramework } from "../demo-logger-options.js";
