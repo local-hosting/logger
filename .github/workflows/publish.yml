@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: "22"
           cache: yarn
-      - uses: westlane/foothold/.github/actions/install@0174854
+      - uses: westlane/foothold/.github/actions/install@6247017eda795be1744a6073f7ec05b863226b79
         with:
           immutable: 'true'
       - run: yarn lint && yarn typecheck && yarn test && yarn build
@@ -45,7 +45,7 @@ jobs:
           cache: yarn
           registry-url: https://npm.pkg.github.com
           scope: "@westlane"
-      - uses: westlane/foothold/.github/actions/install@0174854
+      - uses: westlane/foothold/.github/actions/install@6247017eda795be1744a6073f7ec05b863226b79
         with:
           immutable: 'true'
 
