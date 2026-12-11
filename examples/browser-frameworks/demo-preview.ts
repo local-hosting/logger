@@ -7,7 +7,7 @@ import {
   type LogLevelName,
   type PBLogger,
   type PinoLogRecord,
-} from "@westlane/pino-blanc/browser";
+} from "@local-hosting/logger/browser";
 
 const previewRecords = new WeakMap<HTMLElement, PinoLogRecord[]>();
 

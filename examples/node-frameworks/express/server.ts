@@ -1,4 +1,4 @@
-import { createLogger } from "@westlane/pino-blanc";
+import { createLogger } from "@local-hosting/logger";
 import express from "express";
 import pinoHttp from "pino-http";
 import { demoLoggerOptionsForFramework } from "../demo-logger-options.js";

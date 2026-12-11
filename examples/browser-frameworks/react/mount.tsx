@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import type { PBLogger } from "../../../src/types.js";
-import { PBProvider, useLogger } from "@westlane/pino-blanc/react";
+import { PBProvider, useLogger } from "@local-hosting/logger/react";
 
 const DEMO_MODULE = "Checkout";
 
