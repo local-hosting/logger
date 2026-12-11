@@ -21,23 +21,23 @@ export default defineConfig({
     conditions: ["browser", "import", "module", "default"],
     alias: [
       {
-        find: "@westlane/pino-blanc/browser",
+        find: "@local-hosting/logger/browser",
         replacement: path.join(pkgRoot, "src/browser.ts"),
       },
       {
-        find: "@westlane/pino-blanc/react",
+        find: "@local-hosting/logger/react",
         replacement: path.join(pkgRoot, "src/react/index.ts"),
       },
       {
-        find: "@westlane/pino-blanc/vue",
+        find: "@local-hosting/logger/vue",
         replacement: path.join(pkgRoot, "src/vue/index.ts"),
       },
       {
-        find: "@westlane/pino-blanc/svelte",
+        find: "@local-hosting/logger/svelte",
         replacement: path.join(pkgRoot, "src/svelte/index.ts"),
       },
       {
-        find: "@westlane/pino-blanc",
+        find: "@local-hosting/logger",
         replacement: path.join(pkgRoot, "src/index.ts"),
       },
     ],

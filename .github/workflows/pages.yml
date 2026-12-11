@@ -2,8 +2,6 @@ name: pages
 
 on:
   push:
-    # Demo ships from `dev` (and `main` after promote). Workflow must also live on
-    # the pushed branch; `pages.yml` is not yet on `main`, so `dev` is required.
     branches: [dev, main]
     paths:
       - "examples/browser-frameworks/**"
@@ -24,6 +22,10 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+env:
+  TOOLCHAIN_NODE: "26"
+  TOOLCHAIN_YARN: "4.9.2"
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -32,13 +34,15 @@ jobs:
       - name: Enable Corepack (Yarn 4)
         run: |
           corepack enable
-          corepack prepare yarn@4.9.2 --activate
+          corepack prepare yarn@${{ env.TOOLCHAIN_YARN }} --activate
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: ${{ env.TOOLCHAIN_NODE }}
           cache: yarn
       - run: yarn install --immutable
       - run: yarn demo:browser:build
+      - name: Disable Jekyll on Pages artifact
+        run: touch docs/demo/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs/demo

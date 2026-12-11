@@ -1,6 +1,6 @@
 import { createApp, defineComponent, h, ref } from "vue";
 import type { PBLogger } from "../../../src/types.js";
-import { pbPlugin, useLogger } from "@westlane/pino-blanc/vue";
+import { pbPlugin, useLogger } from "@local-hosting/logger/vue";
 
 const DEMO_MODULE = "Checkout";
 

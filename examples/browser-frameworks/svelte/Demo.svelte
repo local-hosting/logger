@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import type { PBLogger } from "@westlane/pino-blanc";
-  import { getLogger, setPB } from "@westlane/pino-blanc/svelte";
+  import type { PBLogger } from "@local-hosting/logger";
+  import { getLogger, setPB } from "@local-hosting/logger/svelte";
 
   const DEMO_MODULE = "Checkout";
 

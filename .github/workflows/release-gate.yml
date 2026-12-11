@@ -3,6 +3,12 @@ name: release-gate
 on:
   pull_request:
     branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+
+env:
+  TOOLCHAIN_NODE: "26"
 
 jobs:
   version:
@@ -11,5 +17,5 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: ${{ env.TOOLCHAIN_NODE }}
       - run: node scripts/check-version-ahead.mjs

@@ -1,6 +1,8 @@
-# pino-blanc
+# `@local-hosting/logger`
 
-![version](https://raw.githubusercontent.com/westlane/pino-blanc/main/docs/badges/version.svg) ![tests](https://raw.githubusercontent.com/westlane/pino-blanc/main/docs/badges/tests.svg)
+Themed structured logging (Pino-based). Published on npm as **`@local-hosting/logger`** from **local-hosting/logger**.
+
+![version](https://raw.githubusercontent.com/local-hosting/logger/main/docs/badges/version.svg) ![tests](https://raw.githubusercontent.com/local-hosting/logger/main/docs/badges/tests.svg)
 
 A themed logger to bring order and beauty to your logging experience. Built around Pino for low overhead compatibility with top frameworks and toolkits (Express, Hapi, Koa, VueJS, React, Svelte, Node). Works for browser console and HTML rendering, too.
 
@@ -17,14 +19,14 @@ A themed logger to bring order and beauty to your logging experience. Built arou
 ## Install
 
 ```bash
-yarn add @westlane/pino-blanc
+yarn add @local-hosting/logger
 #or
-npm install @westlane/pino-blanc
+npm install @local-hosting/logger
 ```
 
-[![pino-blanc features](https://raw.githubusercontent.com/westlane/pino-blanc/main/docs/features.gif)](https://westlane.github.io/pino-blanc/)
+[![logger features](https://raw.githubusercontent.com/local-hosting/logger/main/docs/features.gif)](https://local-hosting.github.io/logger/)
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Open_in_browser-0a7ea4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://westlane.github.io/pino-blanc/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Open_in_browser-0a7ea4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://local-hosting.github.io/logger/)
 
 ## Usage
 
@@ -33,7 +35,7 @@ npm install @westlane/pino-blanc
 ### Node
 
 ```ts
-import { createLogger } from "@westlane/pino-blanc";
+import { createLogger } from "@local-hosting/logger";
 
 const log = createLogger("server", { theme: "solarized-dark" });
 log.info("ready", { port: 3030 });
@@ -45,7 +47,7 @@ log.info("ready", { port: 3030 });
 ### React
 
 ```tsx
-import { PBProvider, useLogger, createLogger } from "@westlane/pino-blanc/react";
+import { PBProvider, useLogger, createLogger } from "@local-hosting/logger/react";
 
 const log = createLogger("app", { theme: "solarized-dark" });
 
@@ -64,7 +66,7 @@ log.info("mounted");
 
 ```ts
 import { createApp } from "vue";
-import { createLogger, pbPlugin, useLogger } from "@westlane/pino-blanc/vue";
+import { createLogger, pbPlugin, useLogger } from "@local-hosting/logger/vue";
 
 const log = createLogger("app", { theme: "tokyo-night-dark" });
 createApp(App).use(pbPlugin, { logger: log }).mount("#app");
@@ -78,7 +80,7 @@ const log = useLogger("Checkout");
 ### Svelte
 
 ```ts
-import { createLogger, setPB, useLogger } from "@westlane/pino-blanc/svelte";
+import { createLogger, setPB, useLogger } from "@local-hosting/logger/svelte";
 
 const log = createLogger("app", { theme: "dracula-dark" });
 // root layout / App.svelte
@@ -92,7 +94,7 @@ const log = useLogger("Checkout");
 
 ### Try adapters in the browser
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Open_in_browser-0a7ea4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://westlane.github.io/pino-blanc/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Open_in_browser-0a7ea4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://local-hosting.github.io/logger/)
 
 Or run locally:
 
@@ -127,7 +129,7 @@ import pino from "pino";
 const transport = pino.transport({
   targets: [
     {
-      target: "@westlane/pino-blanc/pretty",
+      target: "@local-hosting/logger/pretty",
       level: "debug",
       options: { options: { theme: "solarized-dark" } },
     },
@@ -152,9 +154,9 @@ log.info({ port: 3030 }, "ready");
 ## Install
 
 ```bash
-yarn add @westlane/pino-blanc
+yarn add @local-hosting/logger
 #or
-npm install @westlane/pino-blanc
+npm install @local-hosting/logger
 ```
 
 
